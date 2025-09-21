@@ -1,0 +1,42 @@
+name: Gene Expression Analysis
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  analyze_gene_expression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Set up Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.9'
+
+      - name: Install dependencies
+        run: |
+          pip install pandas numpy scipy
+
+      - name: Simulate gene expression analysis
+        run: |
+          echo "Simulating RNA-seq data analysis..."
+          echo "Generating differential_expression_results.csv"
+          echo "Gene,FoldChange,PValue" > differential_expression_results.csv
+          echo "GeneA,2.5,0.001" >> differential_expression_results.csv
+          echo "GeneB,0.8,0.15" >> differential_expression_results.csv
+          echo "GeneC,3.1,0.00005" >> differential_expression_results.csv
+          
+          echo "Generating pathway_analysis_report.pdf"
+          echo "This is a simulated PDF report for pathway analysis." > pathway_analysis_report.pdf
+
+      - name: Upload analysis results
+        uses: actions/upload-artifact@v2
+        with:
+          name: gene-expression-results
+          path: |
+            differential_expression_results.csv
+            pathway_analysis_report.pdf
